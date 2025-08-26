@@ -1,0 +1,196 @@
+/* Arka plan sarı-lacivert ve kanarya */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #333;
+  background: url("../img/kanarya.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Saydam arka plan efekti */
+.container, .form-section, .list-section, .stats {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Navbar */
+header {
+  background: linear-gradient(to right, #f1c40f, #0d47a1); /* sarı → lacivert */
+  color: white;
+  padding: 15px 20px;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar h1 {
+  margin: 0;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+}
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Ana içerik */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Form */
+.form-section, .list-section, .stats {
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+input, textarea, select, button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+button {
+  background: #0d47a1;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #f1c40f;
+  color: black;
+  font-weight: bold;
+}
+
+/* Liste */
+#diary-list {
+  list-style: none;
+  padding: 0;
+}
+#diary-list li {
+  background: #f9f9f9;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer; /* Tıklanabilir */
+}
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.delete-btn:hover {
+  background: darkred;
+}
+
+/* Filtre */
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Modal (Popup Detay Sayfası) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+}
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+.close:hover {
+  color: red;
+}
+
+/* Footer */
+footer {
+  background: #0d47a1;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+const form = document.getElementById('diary-form');
+const diaryList = document.getElementById('diary-list');
+
+// LocalStorage'dan yükle
+let diaries = JSON.parse(localStorage.getItem('diaries')) || [];
+renderDiaries();
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const date = document.getElementById('date').value;
+    const summary = document.getElementById('summary').value;
+    const emoji = document.getElementById('emoji').value;
+
+    const diary = { date, summary, emoji };
+    diaries.push(diary);
+
+    localStorage.setItem('diaries', JSON.stringify(diaries));
+
+    form.reset();
+    renderDiaries();
+});
+
+function renderDiaries() {
+    diaryList.innerHTML = '';
+    diaries.forEach((diary, index) => {
+        const li = document.createElement('li');
+        li.textContent = `${diary.date} - ${diary.summary} ${diary.emoji}`;
+
+        // Silme butonu
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Sil';
+        deleteBtn.style.marginLeft = '10px';
+        deleteBtn.addEventListener('click', () => {
+            diaries.splice(index, 1);
+            localStorage.setItem('diaries', JSON.stringify(diaries));
+            renderDiaries();
+        });
+
+        li.appendChild(deleteBtn);
+        diaryList.appendChild(li);
+    });
+}

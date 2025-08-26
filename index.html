@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Günlük Uygulaması</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst Menü -->
+  <header>
+    <nav class="navbar">
+      <h1>📔 Günlük Uygulaması</h1>
+      <ul>
+        <li><a href="#">Ana Sayfa</a></li>
+        <li><a href="#form">Yeni Günlük</a></li>
+        <li><a href="#list">Günlükler</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Ana içerik -->
+  <main class="container">
+    <!-- Sol kısım: Form -->
+    <section id="form" class="form-section">
+      <h2>✍️ Yeni Günlük Ekle</h2>
+      <form id="diary-form">
+        <label for="date">Tarih:</label>
+        <input type="date" id="date" required>
+
+        <label for="summary">Özet:</label>
+        <textarea id="summary" placeholder="Bugün nasıldı?" required></textarea>
+
+        <label for="emoji">Emoji:</label>
+        <select id="emoji" required>
+          <option value="">Seçiniz</option>
+          <option>😀</option>
+          <option>😴</option>
+          <option>😡</option>
+          <option>😍</option>
+          <option>😭</option>
+          <option>🤔</option>
+          <option>😎</option>
+          <option>🤩</option>
+        </select>
+
+        <button type="submit">Kaydet</button>
+      </form>
+    </section>
+
+    <!-- Orta kısım: Liste -->
+    <section id="list" class="list-section">
+      <h2>📅 Günlüklerim</h2>
+
+      <!-- Filtreleme -->
+      <div class="filters">
+        <label for="search-date">Tarihe göre ara:</label>
+        <input type="date" id="search-date">
+
+        <label for="filter-emoji">Emojiye göre filtrele:</label>
+        <select id="filter-emoji">
+          <option value="">Hepsi</option>
+          <option>😀</option>
+          <option>😴</option>
+          <option>😡</option>
+          <option>😍</option>
+          <option>😭</option>
+          <option>🤔</option>
+          <option>😎</option>
+          <option>🤩</option>
+        </select>
+      </div>
+
+      <ul id="diary-list"></ul>
+    </section>
+
+    <!-- Sağ kısım: İstatistikler -->
+    <aside class="stats">
+      <h2>📊 İstatistikler</h2>
+      <p><strong>Toplam Günlük:</strong> <span id="total-count">0</span></p>
+      <p><strong>En Çok Kullanılan Emoji:</strong> <span id="popular-emoji">-</span></p>
+    </aside>
+  </main>
+
+  <!-- Popup (Detay Sayfası) -->
+  <div id="detail-modal" class="modal">
+    <div class="modal-content">
+      <span id="close-modal" class="close">&times;</span>
+      <h2>📖 Günlük Detayı</h2>
+      <p><strong>Tarih:</strong> <span id="detail-date"></span></p>
+      <p><strong>Emoji:</strong> <span id="detail-emoji"></span></p>
+      <p><strong>Özet:</strong></p>
+      <p id="detail-summary"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p> 2026 Günlük Uygulaması | Hazırlayan: Berk</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
